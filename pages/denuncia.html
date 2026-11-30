@@ -115,24 +115,97 @@
                 <p style="line-height: 1.8; margin-bottom: 20px;">Todos os relatos de violação serão investigados pelo <strong>Comitê de Ética</strong>, que emitirá, quando identificada uma transgressão, um parecer contendo a descrição dos fatos, as análises realizadas com as respectivas evidências, as conclusões, recomendações e planos de ação.</p>
                 <p style="line-height: 1.8; margin-bottom: 45px;">Essas recomendações ou planos de ação podem determinar a revisão e possível alteração de processos, bem como a imposição de medidas educativas ou disciplinares.</p>
 
-                <div style="background-color: var(--secondary-color); padding: 40px 30px; border-radius: 15px; text-align: center;">
-                    <h2 style="color: var(--primary-color); margin-bottom: 12px;">Registrar uma ocorrência</h2>
-                    <p style="color: #fff; margin-bottom: 28px; font-size: 1.05rem;">Descreva o ocorrido com o máximo de detalhes possível: o que aconteceu, quando, onde e quem esteve envolvido.</p>
-                    <a href="mailto:contato@cairbarschutel.org?subject=Canal%20de%20Den%C3%BAncias%20-%20Relato%20de%20incidente"
-                        class="btn btn-primary"
-                        style="padding: 16px 38px; font-size: 1.15rem; display: inline-block; margin-bottom: 18px;">Notificar um incidente</a>
-                    <p style="color: #fff; font-size: 0.95rem; margin: 0;">Ou escreva diretamente para <a href="mailto:contato@cairbarschutel.org" style="color: var(--primary-color); font-weight: bold;">contato@cairbarschutel.org</a></p>
-                </div>
+                <div style="background-color: var(--secondary-color); padding: 40px 30px; border-radius: 15px;">
+                    <h2 style="color: var(--primary-color); margin-bottom: 12px; text-align: center;">Registrar uma ocorrência</h2>
+                    <p style="color: #fff; margin-bottom: 10px; font-size: 1.05rem; text-align: center; line-height: 1.7;">
+                        Este formulário <strong>não registra seu nome, seu e-mail nem qualquer dado que identifique você</strong>. O CACS recebe apenas o que estiver escrito abaixo.
+                    </p>
+                    <p style="color: rgba(255,255,255,0.85); margin-bottom: 30px; font-size: 0.95rem; text-align: center; line-height: 1.7;">
+                        Para preservar o anonimato, evite incluir detalhes que só você saberia e considere usar um computador de uso compartilhado.
+                    </p>
 
-                <div style="margin-top: 45px; text-align: center;">
-                    <p style="margin-bottom: 15px; line-height: 1.8;">Antes de relatar, vale conhecer as diretrizes que orientam a conduta esperada no CACS.</p>
-                    <a href="../assets/docs/manual-de-conduta-e-etica-2024.pdf" target="_blank" class="btn btn-secondary"
-                        style="padding: 14px 32px; font-size: 1.05rem;">Manual de Conduta e Ética</a>
+                    <form id="form-denuncia" class="contact-form" style="max-width: 640px; margin: 0 auto;">
+                        <label for="denuncia-categoria" style="color: #fff; display: block; margin-bottom: 6px; font-weight: 500;">Natureza da ocorrência</label>
+                        <select id="denuncia-categoria" name="Natureza da ocorrencia" style="width: 100%; padding: 14px; border-radius: 8px; border: none; font-size: 1rem; margin-bottom: 18px; font-family: inherit;">
+                            <option value="Não especificada">Selecione, se desejar</option>
+                            <option>Violação ao Manual de Conduta e Ética</option>
+                            <option>Assédio moral</option>
+                            <option>Assédio sexual</option>
+                            <option>Fraude, desvio ou furto</option>
+                            <option>Corrupção ou suborno</option>
+                            <option>Conflito de interesse</option>
+                            <option>Segurança da informação</option>
+                            <option>Infração legal ou normativa</option>
+                            <option>Outra</option>
+                        </select>
+
+                        <label for="denuncia-relato" style="color: #fff; display: block; margin-bottom: 6px; font-weight: 500;">Relato <span style="opacity: 0.8; font-weight: 400;">(obrigatório)</span></label>
+                        <textarea id="denuncia-relato" name="Relato" rows="8" required
+                            placeholder="Descreva o que aconteceu com o máximo de detalhes possível: o que ocorreu, quando, onde e quem esteve envolvido."
+                            style="width: 100%; padding: 14px; border-radius: 8px; border: none; font-size: 1rem; margin-bottom: 18px; font-family: inherit; resize: vertical;"></textarea>
+
+                        <label for="denuncia-contato" style="color: #fff; display: block; margin-bottom: 6px; font-weight: 500;">Contato para retorno <span style="opacity: 0.8; font-weight: 400;">(opcional)</span></label>
+                        <input type="text" id="denuncia-contato" name="Contato para retorno (informado voluntariamente)"
+                            placeholder="Deixe em branco para permanecer anônimo"
+                            style="width: 100%; padding: 14px; border-radius: 8px; border: none; font-size: 1rem; margin-bottom: 8px; font-family: inherit;">
+                        <p style="color: rgba(255,255,255,0.85); font-size: 0.9rem; margin-bottom: 25px; line-height: 1.6;">
+                            Preencher este campo permite que o Comitê de Ética peça esclarecimentos, mas abre mão do anonimato perante quem receber o relato.
+                        </p>
+
+                        <input type="hidden" name="_subject" value="Canal de Denúncias - Novo relato">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+
+                        <button type="submit" id="denuncia-enviar" class="btn btn-primary"
+                            style="padding: 16px 38px; font-size: 1.15rem; width: 100%;">Enviar relato</button>
+                        <p id="denuncia-status" role="status" aria-live="polite"
+                            style="color: #fff; margin: 18px 0 0; text-align: center; line-height: 1.7; min-height: 1.2em;"></p>
+                    </form>
+
+                    <p style="color: rgba(255,255,255,0.85); font-size: 0.95rem; margin: 28px 0 0; text-align: center;">
+                        Se preferir, escreva para <a href="mailto:contato@cairbarschutel.org?subject=Canal%20de%20Den%C3%BAncias%20-%20Relato%20de%20incidente" style="color: var(--primary-color); font-weight: bold;">contato@cairbarschutel.org</a>. Nesse caso, seu endereço de e-mail será visível para quem receber a mensagem.
+                    </p>
                 </div>
 
             </div>
         </section>
     </main>
+
+    <script>
+        // O envio nao carrega nome nem e-mail: so os campos preenchidos acima.
+        document.getElementById('form-denuncia').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var form = e.target;
+            var botao = document.getElementById('denuncia-enviar');
+            var status = document.getElementById('denuncia-status');
+            var textoOriginal = botao.innerText;
+
+            botao.innerText = 'Enviando...';
+            botao.disabled = true;
+            status.style.color = '#fff';
+            status.innerText = '';
+
+            fetch('https://formsubmit.co/ajax/contato@cairbarschutel.org', {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            })
+                .then(function (resposta) {
+                    if (!resposta.ok) { throw new Error('Falha no envio'); }
+                    form.reset();
+                    status.innerText = 'Relato enviado. O Comitê de Ética fará a apuração. Obrigado pela confiança.';
+                })
+                .catch(function () {
+                    status.style.color = '#ffd5d5';
+                    status.innerText = 'Não foi possível enviar agora. Tente novamente em alguns minutos ou escreva para contato@cairbarschutel.org.';
+                })
+                .finally(function () {
+                    botao.innerText = textoOriginal;
+                    botao.disabled = false;
+                });
+        });
+    </script>
+
 
     <footer class="site-footer">
         <div class="container">
@@ -147,6 +220,8 @@
             </div>
             <p>&copy; 2026 Complexo Assistencial Cairbar Schutel</p>
             <a href="../assets/docs/politica-de-privacidade-lgpd.pdf" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>
+            <span aria-hidden="true" style="opacity: 0.5; margin: 0 8px;">·</span>
+            <a href="denuncia.html">Canal de Denúncias</a>
         </div>
     </footer>
 
