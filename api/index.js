@@ -130,6 +130,7 @@ const PAGINAS_PUBLICAS = [
   ['/pages/nfp.html', '0.9'],
   ['/pages/voluntario.html', '0.7'],
   ['/pages/transparencia.html', '0.7'],
+  ['/pages/denuncia.html', '0.7'],
   ['/pages/agenda.html', '0.6'],
   ['/pages/blog.html', '0.9']
 ];
